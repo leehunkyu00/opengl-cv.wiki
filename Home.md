@@ -40,6 +40,7 @@ nose - highlight
 3. m_surface를 가공하는 과정에 대해서 생각해보기
 4. Engine의 기본 image type은 bitmap으로 하는게 맞는지 조사해보기
 5. life cycle에 대해서 정의하기
+6. Feeder에 맞는 lock system 고민해보기. 현재 하나의 surface로 feed, (detect), draw가 이루어 진다. 이에 따른 lock을 어떻게 구성해야하는지 생각해보기
 
 ### Class Diagram
 
