@@ -41,6 +41,8 @@ nose - highlight
 4. Engine의 기본 image type은 bitmap으로 하는게 맞는지 조사해보기
 5. life cycle에 대해서 정의하기
 6. Feeder에 맞는 lock system 고민해보기. 현재 하나의 surface로 feed, (detect), draw가 이루어 진다. 이에 따른 lock을 어떻게 구성해야하는지 생각해보기
+7. OpenGL을 공부해서 init 등 함수를 어떻게 구성해야하는지 고민해보기
+8. OpenGL로 특정 영역(coordination)에서 어떻게 색을 입혀나가는지 sample찾아보기(우선 android향)
 
 ### Class Diagram
 
