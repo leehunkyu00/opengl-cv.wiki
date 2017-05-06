@@ -24,3 +24,79 @@ eyes - one colors
 lip - auto scale
 nose - highlight
 
+# UML
+
+## UML source
+
+### Class Diagram
+@startuml
+class GraphicManager {
+  -Bitmap m_surface
+  -int m_detect_flags
+  +void setDetectFlags()
+  +void getDetectFlags()
+
+}
+
+class Feed {
+  Bitmap *m_surface
+  getBitmap()
+}
+
+class Detect {
+  array[][] getCoordinate(String, flags)
+}
+
+class Draw {
+  +int 
+  +void setDescripter(type, partOfFace, drawConcept)
+  +draw(Bitmap*)
+}
+
+class OpenCV {
+  -void init()
+  +OpenCV* getInstance()
+
+}
+
+class Config {
+  int FLAG_FACE_LINE
+  int FLAG_FACE_EYES
+  int FLAG_FACE_LIP
+  int FLAG_FACE_NOSE
+}
+
+Config -- Detect
+Config -- Draw
+
+GraphicManager *-- Feed
+Feed o-- GraphicManager
+GraphicManager o-- Detect
+GraphicManager *-- Draw
+
+
+Feed <|-- FeedWebcam
+Feed <|-- FeedAndroidCamera
+Feed <|-- FeedIosCamera
+Detect <|-- DetectOpenCV
+Draw <|-- DrawOpenGL
+
+FeedWebcam o-- OpenCV
+DetectOpenCV o-- OpenCV
+
+DrawOpenGL o-- OpenGL
+@enduml
+
+### Sequence Diagram
+@startuml
+GraphicManager -> Feed: get surface
+  Feed --> GraphicManager: feed surface
+
+  GraphicManager -> Detect: Request detect each parts of face
+  Detect --> GraphicManager: Return faces coordinate in double array
+
+  Draw -> Draw: Select painting description
+
+  GraphicManager -> Draw: Request paint images with getten coordinate from detect for order.
+  Draw -> GraphicManager: Return painted bitmap to GraphicManager
+@enduml
