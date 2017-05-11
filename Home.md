@@ -10,6 +10,14 @@ feeder는 android camera, ios camefa, webcam등이고
 Detecter는 OpenCV 등이고
 Drawer는 OpenGL 등 이다.
 
+## Window system compositor
+[Compositing_window_manager](https://en.wikipedia.org/wiki/Compositing_window_manager)
+1. 각각의 window에서 off-screen buffer를 제공한다. 그리고 display memory에 이미지를 출력하는 과정도 필요하다
+2. window system compositor는 추가적인 동작을 수행한다. 예를 들면  blending, fading, scaling, rotation, duplication, bending and contortion, shuffling, blurring, redirecting applications, and translating windows이다.
+
+=> 1. Surface를 만들고 우선순위를 두어 main surface 중 off-buffer에 그리게 한다.
+   2. root.add(surface) / root.add(surface, priority)를 하여 추가된 surface중 durty flag가 켜진 것이 있으면 전체를 다시 off-buffer에 그리고 전부 다 그리면 switch한다.
+
 ## Detect와 Draw는 부위를 그룹화시킨 데이터를 갖고 있어야한다.
 Config.setDesc(int flags)
 Config.getdesc()
