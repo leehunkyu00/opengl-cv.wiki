@@ -11,6 +11,8 @@ Detecter는 OpenCV 등이고
 Drawer는 OpenGL 등 이다.
 
 ## Window system compositor
+
+**안드로이드 카메라 위에 다양한 스티커가 붙여지고 스티커의 객체 관리를 위한 Window 관리**
 [Compositing_window_manager](https://en.wikipedia.org/wiki/Compositing_window_manager)
 1. 각각의 window에서 off-screen buffer를 제공한다. 그리고 display memory에 이미지를 출력하는 과정도 필요하다
 2. window system compositor는 추가적인 동작을 수행한다. 예를 들면  blending, fading, scaling, rotation, duplication, bending and contortion, shuffling, blurring, redirecting applications, and translating windows이다.
