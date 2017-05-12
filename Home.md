@@ -1,4 +1,8 @@
 Welcome to the opengl-cv wiki!
+# 개발환경
+maxOS 10.12.4
+opengl util library - glfw (license : [zlib/libpng license](http://www.glfw.org/license.html))
+
 # 목적
 feed image(webcam, android camera 등)에 스티커를 붙이거나 얼굴은 분석하여 이미지를 덧씌우는 그래픽 엔진을 구성한다.
 
