@@ -43,6 +43,11 @@ eyes - one colors
 lip - auto scale
 nose - highlight
 
+# Class Concept
+## Surface class
+description data를 갖고 있으면서 그 정보를 이용하여 texture(메모리에 올라간 이미지)를 갖고 있는 클래스
+그래서 compositor에서 surface가 등록되면 하나의 main surface에 여러 surface가 겹쳐지게 된다.
+
 # UML
 
 ## UML source
