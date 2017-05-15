@@ -65,18 +65,5 @@ description data를 갖고 있으면서 그 정보를 이용하여 texture(메�
 9. window system을 관리하는 compositor를 구현해야한다. With 여러개의 surface를 관리하면서 durty에 따라 화면에 출력하는 것을 관리하는 class가 필요하다.(Window system이라고 이름 붙이고 surface에 변화가 생기면 compositor에 durty check를 하고 화면을 갱신해야한다.)
 
 ### Class Diagram
-![ClassDiagram ver3](http://www.plantuml.com/plantuml/png/bLJRRgCm47tdA_m8QP7s0tOhKI1Hf3I9GjLeLLMH2oQn11YPINQZjl--la4S85Bt2NpcuZapPmniJ-10EFfm44eBt3HeIaZM7I8290Ndot7qUSPnVQ3f4wxmtaJTqGhGD8wZUBCBbj5cDOzww7oLz91j_1W6JoqOnSzn-2pWrJfUXYyTl0cs1fmj97YY78wuG2T6CqGh2cukQYNy7cMgJFN7yH_2lLy_x02PhG7CmHqriBh3PUQ6WAOzBV2-SQLFBl-yjZ2SPScHvpWbhlbEEXid9JkHRvebGgkC_FLkTNXUreNkiYfDidCjPpahPNwaKE8QJSfTetCBJ4nMmtQ4PgPYCEVu_Fhs-YOzGyPuHYiCn3Lakv1LJQhmHONubzOhIjeqaGdcbUXm9KXvZbMVg2HaLKxtbbGMmMmt3S9ujvWluo4Q_uwJCT_r45ok4fL0J6niLliMLcHWAFMawvK-XwoiMKE1yGk52sRFWJPrWSyky2FnndoxkVdc3YGcat92gckCvNdImgssDeo1LWxnnk5xL7FAE8LpJrZAnoXgQ33NMWMtXQXAZORAtRlwaL240GiW4nzn_10J1ff-eRjMrqZKBYJJoHquhVReo0llFznpMf0rXiEtOYGbEDS4vM8WG1hmhA5mEBj3TcOMrWw8BHA0E8yict-iVV_peRU7VLVa-m-MkXt7Khhljy_cMFw9CAidLkqk4wUXqrWSkwIzaVLQVRToM4rnT0q_Fqr9M_AUuh871bN6HNT3N1AEUxOvQmnkdXLbqV_wQT1NwCJgUWFRFZRkEDQ-gMmzLgrYbStcqjizqP0hfaEpae6ZjA2IoGfcYty0)
-
-### Sequence Diagram
-![Sequnce Diagram](http://www.plantuml.com/plantuml/png/TP1DZi8m38NtdE9TW3b05wmGNR614vZKQItH93YkAcvFcfbA33-ho7cV_PxTAgL1t942zQpOxd1WxXhqRCYJUdAyGVt3jeZjFxo1NuILAs3xDcxFniuQdFWsSJPqjGQJ6v18BIDw_DdyiX-DJcoJXWfck1Yraq36a80kJfShWrJflcJOAytLkRmDpdnTPYQIO1Bwuf-TIZA9uKlWshR6hNsGiQWPizYmNCOuF6Vm6iTrBnyLHM3zUKhoPPawkzpl8ZPIWiKNy040)
-
-# 개발 History
-## 17. 05. 15
-Surface는 texture를 저장하고 있는 클래스이지만 현재 OpenGL 2.x에서 texture를 별도로 저장하는 방법의 조사가 없기 때문에 Compositor와 Surface의 구현은 후위로 미룬다.
-
-따라서, (1)openCV의 webcam으로 이미지를 받아온 후 (2)얼굴을 Detect한 얼굴 좌표 주변에 (3)주전자나 물체가 공전하는 코드를 구현한다.
-
-# Reference
-1. android image format - [link](https://developer.android.com/reference/android/graphics/ImageFormat.html)
-2. ios image format - [link](https://developer.apple.com/library/content/documentation/2DDrawing/Conceptual/DrawingPrintingiOS/LoadingImages/LoadingImages.html#//apple_ref/doc/uid/TP40010156-CH17-SW7)
+![Class Diagram version3](http://www.plantuml.com/plantuml/png/bLJRRgCm47tdA_m8QP7s0tOhKI0HKff4ITLeLLN81KCi0KPcajsexR-liGrnW4ZT9_2PY-VCd36mdC21SFHX8PGKk6dGd92qFmG4I0BMbsMfyuBZ-a2J9rpXN4VTqGhGF0o3S1jxgs2xZe816grt0sGVFlhUKmS6uNFeFmjulGbN_aiFRxsz1XTB0NuqW84cNyWTL576j1AsAY6crzsrrmm9ff7sivtsaXFbSCG5EZ6Q8bfHi3F1dV1xb4hQye_ZFuGxltwO0Mrr8X47UzB0wXvlCpS4L1ld1SuRk_N9sZ-d8uhJT7Va6HPrwU-ijt5IiXFvfhb5Q9MIlywjYKLbNQYfoT9QThRXtCvUcXyfbBX6ip9kL6w1YVufs8nGp6GCvXoVNzzUtrfFdp6UqWe3iJNPFcHTayf_aI7kfVMIaZ8DHsNK9ohnMPNHt93Uqbl4SyyFusMq2iTe-3lSJVbknk1glPC9nCIcPfLti2G3uzNPzRrIPv-LDMieC7wXSC7CET2cBl3P1duapfHlFpTNto54toISaEeQOrcsw-1EMrl6G2c7EDFmFQevPPp2UI0iwQCLDJReQus2kq9afLf3PVmkVreem805a8hFrQfskaQYTY6PNkx0QPMZ8o-S_t3FQ44s60xVYcafmRacA1C30TA0Omo5mzaUizEpC7P0R940n7bYsTnZxRgV3uCz7BeYrtqmr6rPXj9Tjtk6f_BFX5a-sN9tcJYDdQRYs2NjZQpNwhkLmsYAfMhu-QbBsfFt19S3qAjIBhhhuv9mFB15hD6uVbQaHVshfq5TeHBBwpLi-fYuPHdx9hCDM7MAbJQJos3tH4Ekc8xDKWQMr89CrbQmMFu3)SW7)
 3. OpenGL sample for glwf - [Link](http://blog.hwrd.me/2014/05/07/beginning-opengl-development-on-os-x/)
