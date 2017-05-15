@@ -71,6 +71,12 @@ description data를 갖고 있으면서 그 정보를 이용하여 texture(메�
 ### Sequence Diagram
 ![Sequnce Diagram](http://www.plantuml.com/plantuml/png/TP1DZi8m38NtdE9TW3b05wmGNR614vZKQItH93YkAcvFcfbA33-ho7cV_PxTAgL1t942zQpOxd1WxXhqRCYJUdAyGVt3jeZjFxo1NuILAs3xDcxFniuQdFWsSJPqjGQJ6v18BIDw_DdyiX-DJcoJXWfck1Yraq36a80kJfShWrJflcJOAytLkRmDpdnTPYQIO1Bwuf-TIZA9uKlWshR6hNsGiQWPizYmNCOuF6Vm6iTrBnyLHM3zUKhoPPawkzpl8ZPIWiKNy040)
 
+# 개발 History
+## 17. 05. 15
+Surface는 texture를 저장하고 있는 클래스이지만 현재 OpenGL 2.x에서 texture를 별도로 저장하는 방법의 조사가 없기 때문에 Compositor와 Surface의 구현은 후위로 미룬다.
+
+따라서, (1)openCV의 webcam으로 이미지를 받아온 후 (2)얼굴을 Detect한 얼굴 좌표 주변에 (3)주전자나 물체가 공전하는 코드를 구현한다.
+
 # Reference
 1. android image format - [link](https://developer.android.com/reference/android/graphics/ImageFormat.html)
 2. ios image format - [link](https://developer.apple.com/library/content/documentation/2DDrawing/Conceptual/DrawingPrintingiOS/LoadingImages/LoadingImages.html#//apple_ref/doc/uid/TP40010156-CH17-SW7)
