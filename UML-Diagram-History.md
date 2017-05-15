@@ -2,7 +2,8 @@
 
 ## ver3
 
-![class diagram ver3](http://www.plantuml.com/plantuml/png/ZLJRRgCm47tdA_n8ql87LIKA949AaofKZLPL5Ramf9O08-DqDshxxplOXZX0f3xPS-O-Ssp93o0_G90lXv2qe4r35W1PBuGW8PNEZ-DeUIbe_S7IHrhHW_6wOPKaYoWAe-tUNuVRJHmEq7YJ391Tz13uZnqOHizHy8pmvYbQ1oyzlFLt1bokMl2JiuomYaatnnf1t99CbQTkWlu5CUlD6ac5T6sPrxO8KhUsAEYXSTjqUNkRTSbfbYL7aTCKN7FsAW4b_uIHzigCuh8kz9nKuhPErp9kfwtK3qoMj2RpSj_eY8ZXRZHiU-YwbGyLWfvUtrxVMik0Sv6nYafmJIkzowQ6AdXHBjvvYAeXhPgt0U8AXrPXIpF7gWyh2NYLiuErx9M_t2_y8DgludKqHgC_KJ9b-pG6rvj41S1zJ6tYqC6g6JacQzBFIii1BslUCCd5kOKpPk-1DNL1JwuKHtjtPzj-Rvx9GN0pgG2eBZ6Uvqa7TypPSYurCM0s3T-IMZ0kc3mDQALiM9N1lod5c6nT8QfImw5o_wukBHHIIH78y43n2pSiMVf3RZe_B1qPqv7vA8hPBynoLi1lxEIf1fBZt2KqikydOqAE1czSpDGjjkDxGG3bYMVb7MlF-xuVlBYXAV6yUul7ZcDnslEwBsug_XpLwZjKhvIZD3QQykFdi5UYNlBiMWnhA8wkuUxRbBI3zvIM0z2lCe7a3cW9WWvqCMyCRZuGfT5t_Gde53gmIczWsyR67STwMIhQeAkE54fdzp9uPJYGYqx7QaK3Ht511MihMAx-0m00)
+
+![class diagram ver3](http://www.plantuml.com/plantuml/png/bLJRRgCm47tdA_m8QP7s0tOhKI0HKff4ITLeLLN81KCi0KPcajsexR-liGrnW4ZT9_2PY-VCd36mdC21SFHX8PGKk6dGd92qFmG4I0BMbsMfyuBZ-a2J9rpXN4VTqGhGF0o3S1jxgs2xZe816grt0sGVFlhUKmS6uNFeFmjulGbN_aiFRxsz1XTB0NuqW84cNyWTL576j1AsAY6crzsrrmm9ff7sivtsaXFbSCG5EZ6Q8bfHi3F1dV1xb4hQye_ZFuGxltwO0Mrr8X47UzB0wXvlCpS4L1ld1SuRk_N9sZ-d8uhJT7Va6HPrwU-ijt5IiXFvfhb5Q9MIlywjYKLbNQYfoT9QThRXtCvUcXyfbBX6ip9kL6w1YVufs8nGp6GCvXoVNzzUtrfFdp6UqWe3iJNPFcHTayf_aI7kfVMIaZ8DHsNK9ohnMPNHt93Uqbl4SyyFusMq2iTe-3lSJVbknk1glPC9nCIcPfLti2G3uzNPzRrIPv-LDMieC7wXSC7CET2cBl3P1duapfHlFpTNto54toISaEeQOrcsw-1EMrl6G2c7EDFmFQevPPp2UI0iwQCLDJReQus2kq9afLf3PVmkVreem805a8hFrQfskaQYTY6PNkx0QPMZ8o-S_t3FQ44s60xVYcafmRacA1C30TA0Omo5mzaUizEpC7P0R940n7bYsTnZxRgV3uCz7BeYrtqmr6rPXj9Tjtk6f_BFX5a-sN9tcJYDdQRYs2NjZQpNwhkLmsYAfMhu-QbBsfFt19S3qAjIBhhhuv9mFB15hD6uVbQaHVshfq5TeHBBwpLi-fYuPHdx9hCDM7MAbJQJos3tH4Ekc8xDKWQMr89CrbQmMFu3) 
 
 @startuml
 together {
@@ -16,12 +17,15 @@ class GraphicManager {
   +int FEEDER_WEBCAM
   +int DETECTER_OPENCV
   +int DRAWER_OPENGL
-  +void init(feeder, detecter, drawer)
-  +void start()
-  +void stop()
+  {static} -GraphicManager m_instance
+  {static} +GraphicManager* getInstance()
+  +virtual void init(feeder, detecter, drawer)=0
+  +virtual int start()=0
+  +virtual int stop()=0
   +void setDetectFlags(int flags)
-  +int addSurface(Surface)
-  +int removeSurface(Surface)
+  +int addSurface(Surface*)
+  +int removeSurface(Surface*)
+  +int removeSurface(int index)
 }
 
 class GraphicManagerImpl {
@@ -73,10 +77,10 @@ class CompositorImpl {
 class Surface {
   -Bitmap m_bitmap
   -Data m_data
-  {static} +Surface createSurface(url)
-  {static} +Surface createSurface(file)
-  {static} +Surface createSurface(type for test)
-  +int dirty(true)
+  {static} +Surface* createSurface(String url)
+  {static} +Surface* createSurface(String filePath)
+  {static} +Surface* createSurface(int type for test)
+  +void dirty()
 }
 
 class SurfaceImpl {
@@ -114,6 +118,7 @@ CompositorImpl *--SurfaceImpl
 CompositorImpl *-- Draw
 Draw <|-- OpenGL
 @enduml
+
 
 ## ver2
 
