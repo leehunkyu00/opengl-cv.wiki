@@ -1,5 +1,117 @@
 # Class Diagram
 
+## ver3
+@startuml
+together {
+  class Feed
+  class Detect
+}
+
+class GraphicManager {
+  +int FEEDER_ANDROID
+  +int FEEDER_IOS
+  +int FEEDER_WEBCAM
+  +int DETECTER_OPENCV
+  +int DRAWER_OPENGL
+  +void init(feeder, detecter, drawer)
+  +void start()
+  +void stop()
+  +void setDetectFlags(int flags)
+  +int addSurface(Surface)
+  +int removeSurface(Surface)
+}
+
+class GraphicManagerImpl {
+  +void draw()
+}
+
+class Feed {
+  Bitmap *m_surface
+  getBitmap()
+}
+
+class Detect {
+  array[][] getCoordinate(flags)
+}
+
+class OpenCV {
+  -void init()
+  +OpenCV* getInstance()
+
+}
+
+class FaceConfig {
+  +int FLAG_FACE_LINE
+  +int FLAG_FACE_EYES
+  +int FLAG_FACE_LIP
+  +int FLAG_FACE_NOSE
+  +setFlags(int flags)
+  +getFlags()
+}
+
+together {
+  class Surface
+  class Compositor
+}
+
+class Compositor {
+  +void display(true)
+}
+
+class CompositorImpl {
+  -Surface m_screen
+  -Surface m_offScreen
+  +int addRoot(Surfae)
+  +int addRoot(Surfae, priority)
+  +int removeRoot(index)
+  +int removeRoot(Surface)
+}
+
+class Surface {
+  -Bitmap m_bitmap
+  -Data m_data
+  {static} +Surface createSurface(url)
+  {static} +Surface createSurface(file)
+  {static} +Surface createSurface(type for test)
+  +int dirty(true)
+}
+
+class SurfaceImpl {
+
+}
+
+class Draw {
+}
+
+GraphicManagerImpl -up--|> GraphicManager
+
+GraphicManager --> FaceConfig
+
+FaceConfig -- Detect
+
+GraphicManagerImpl *-- Feed
+Feed o-- GraphicManagerImpl
+GraphicManagerImpl o-- Detect
+GraphicManagerImpl *-- CompositorImpl
+GraphicManagerImpl o-- SurfaceImpl
+
+Feed <|-- FeedWebcam
+Feed <|-- FeedAndroidCamera
+Feed <|-- FeedIosCamera
+Detect <|-- DetectOpenCV
+
+FeedWebcam o-- OpenCV
+DetectOpenCV o-- OpenCV
+
+
+Compositor <|-- CompositorImpl
+Surface <|-- SurfaceImpl
+CompositorImpl *--SurfaceImpl
+
+CompositorImpl *-- Draw
+Draw <|-- OpenGL
+@enduml
+
 ## ver2
 @startuml
 together {
