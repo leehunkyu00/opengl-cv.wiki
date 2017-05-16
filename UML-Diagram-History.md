@@ -1,5 +1,147 @@
 # Class Diagram
 
+## ver 4
+![class diagram ver4](http://www.plantuml.com/plantuml/png/bLPRZvf057xdLyoZk2LfNxVMn29QqrtTgEccJsOM1fq4638St9gs_xrdBk28cDq-CNpdCkVs7G2nPt1Walps28apMbLanbZIlamPi1ZEhxmgCtho_dgU0UQIbWSUFzA2xgsNEru0cKNHD5hl9ilfUhMOTj35QjD1dgEluUIn0QVHDWgt2A-UecNueuNNasSBpXyG_5q11Hx_9K4dYdp72vGLCNErxYwrXWGpNrYzWQykEN89DSt8KV24y8B38CLQCFc19BeC-YJfAvF-bu-kWOeE7KaOz0f4sUBASyN0b7MMqNqrK3gfElbDeZH9DhLCASPbdyDM9bakZkoTOeNm8c6__5iTM-HbfhiMgBPZvKp62Z0n3X5hicypK4KOE3wrhV9YBzQbpT6_gsJyQRKZ7eGShV4nmXZ7PAmiGY5amWiA5sQhaXNX3srsRcKii76a6I0xFkGB-NX3oqpKRhbQHczhpIQXqlhKfgj7GPVO1DCtEYQZRz_RdCPsQ6Qg4V7n_lwHuYsgADgWGSwL-kpK4sr2KQHyxp3gOJBNeUqU5ile6er-Hfi-tQThSBdQQ0SuY7qZk6zWtGMutX2so-rxAF9IL1mBS4xXZ9aKpDoOzJ40MJE_J_SyZiqavRigbemLbvX8qqq3DvHP2m664CplXp-GKd8XEPmwVD4wbYZN0dkj4t0JY8vq_b0hWtm7x1VKaYqIpHuAL5C7m-SbS54C2W4d1ZWMAIzqYC6B49bIgYMSBcQouJN1994FBTr1yc9FQfdv_w6UyemzKJYyoqQb0gUIaHGx1wm2t-aUXZcuBeDjciDqN0-6v-v2RPhlAmOwmsw_AMGqUkLPHbuOLgZ2k5ao7hjUvraDRoef-g4IHev1OLfag-IOmPPaB0LpmeLi3gyyWOCv7XZV7q0vwbcGGLq6mPznPtTsLKaGZ1tgUfv3uo1eFgLz_WMAzMVtXioQzaY7ABsapoqVJhCmChMmHt_ijS_i9QPv1vmKYSIsXJHdadPa2r5Pt2vrBJ5dioBD5SQnljx2hewBUvwpCBItJbODvRJCpQMpFB0W5vbUY_LuUdf6jJCL0VvFtAfkyylJZgcoKRFu3m00)
+
+@startuml
+together {
+  class Feed
+  class Detect
+  class Display
+}
+
+class GraphicManager {
+  +int FEEDER_ANDROID
+  +int FEEDER_IOS
+  +int FEEDER_WEBCAM
+  +int DETECTER_OPENCV
+  +int DRAWER_OPENGL
+  {static} -GraphicManager m_instance
+  {static} +GraphicManager* getInstance()
+  +virtual void init(feeder, detecter, drawer)=0
+  +virtual int start()=0
+  +virtual int stop()=0
+  +void setDetectFlags(int flags)
+  +int addSurface(Surface*)
+  +int removeSurface(Surface*)
+  +int removeSurface(int index)
+}
+
+class GraphicManagerImpl {
+  -Feed* m_feeder
+  -Detect* m_detecter
+  +void draw()
+}
+
+class Feed {
+  Surface getImage()
+}
+
+class Detect {
+  vector<Rect<int> > getCoordinate()
+}
+
+class OpenCV {
+  {static} +const int FEED_WEBCAM = 0
+  {static} +const int DETECT_NONE = 0
+  {static} +const int DETECT_FACE = 1
+  +void init()
+  +OpenCV* getInstance()
+  +vector<HKRect<int>> detectFace(cv::Mat image)
+  +cv::Mat getImage();
+}
+
+class FaceConfig {
+  +int FLAG_FACE_LINE
+  +int FLAG_FACE_EYES
+  +int FLAG_FACE_LIP
+  +int FLAG_FACE_NOSE
+  +setFlags(int flags)
+  +getFlags()
+}
+
+together {
+  class Surface
+  class Compositor
+}
+
+class Compositor {
+  +void display(true)
+}
+
+class CompositorImpl {
+  -Surface m_screen
+  -Surface m_offScreen
+  +int addRoot(Surfae)
+  +int addRoot(Surfae, priority)
+  +int removeRoot(index)
+  +int removeRoot(Surface)
+}
+
+class Surface {
+  -GLuint m_textureId
+  -Data m_description(notyet define)
+  -bool m_durty
+  {static} +Surface* createSurface(String url)
+  {static} +Surface* createSurface(String filePath)
+  {static} +Surface* createSurface(int type for test)
+  +void dirty()
+}
+
+class SurfaceImpl {
+
+}
+
+class Draw {
+  virtual void display() = 0;
+}
+
+class Display <<will be desinged>>{
+
+}
+
+class Glut <<will be desinged>>{
+
+}
+
+class Rect << template T>>{
+  +T left
+  +T top
+  +T width
+  +T height
+}
+
+GraphicManagerImpl -up--|> GraphicManager
+
+GraphicManager --> FaceConfig
+
+FaceConfig -- Detect
+
+GraphicManagerImpl o-- Feed
+GraphicManagerImpl o-- Detect
+GraphicManagerImpl *-- CompositorImpl
+GraphicManagerImpl o-- SurfaceImpl
+
+Feed <|-- FeedWebcam
+Feed <|-- FeedAndroidCamera
+Feed <|-- FeedIosCamera
+Detect <|-- DetectOpenCV
+
+FeedWebcam o-- OpenCV
+DetectOpenCV o-- OpenCV
+
+
+Compositor <|-- CompositorImpl
+Surface <|-- SurfaceImpl
+CompositorImpl *--SurfaceImpl
+
+CompositorImpl *-- Draw
+Draw <|-- OpenGL
+
+GraphicManagerImpl *-- Display
+Display <|-- Glut
+@enduml
+
 ## ver3
 
 
